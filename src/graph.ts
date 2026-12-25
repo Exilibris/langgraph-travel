@@ -1,5 +1,5 @@
 import { Annotation, Command, END, START, Send, StateGraph, interrupt, type BaseCheckpointSaver } from '@langchain/langgraph';
-import { LISTINGS, type Listing, type Trip } from './listings.ts';
+import { LISTINGS, TRIP, type Listing, type Trip } from './listings.ts';
 import type { Evaluation, Scout } from './scout.ts';
 
 export const MAX_ROUNDS = 3;
@@ -12,7 +12,7 @@ export type Decision = { type: 'book'; id: string } | { type: 'reject'; reason: 
 const append = <T>() => Annotation<T[]>({ reducer: (all, added) => all.concat(added), default: () => [] });
 
 export const State = Annotation.Root({
-  trip: Annotation<Trip>,
+  trip: Annotation<Trip>({ reducer: (_, next) => next, default: () => TRIP }),
   round: Annotation<number>({ reducer: (_, next) => next, default: () => 0 }),
   /** Listings the scouts judge in this round. */
   batch: Annotation<Listing[]>({ reducer: (_, next) => next, default: () => [] }),
@@ -64,7 +64,7 @@ function decide(s: S) {
     : new Command({ update: { ...update, outcome: { gaveUp: `you turned down ${s.round} rounds` } }, goto: END });
 }
 
-export function buildHunt(scout: Scout, checkpointer: BaseCheckpointSaver) {
+export function buildHunt(scout: Scout, checkpointer?: BaseCheckpointSaver) {
   return new StateGraph(State)
     .addNode('search', search)
     .addNode('scout', async ({ round, ...input }: ScoutTask) => ({ evaluations: [{ ...(await scout(input)), round }] }), {

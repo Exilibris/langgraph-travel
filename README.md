@@ -33,6 +33,14 @@ With a real model:
 ANTHROPIC_API_KEY=... SCOUT_MODEL=<model id> npm run hunt -- start
 ```
 
+See it in LangSmith Studio (free account, runs against your local server, tracing off):
+
+```bash
+LANGSMITH_TRACING=false npx langgraphjs dev --host 127.0.0.1 --no-browser
+```
+
+Submit an empty input. When the run stops for you, resume with `{"type":"reject","reason":"Too noisy"}` or `{"type":"book","id":"graca-view"}`.
+
 ## What it shows
 
 | Idea | Where | Test |
