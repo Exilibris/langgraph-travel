@@ -1,0 +1,5 @@
+{
+  "node_version": "22",
+  "dependencies": ["."],
+  "graphs": { "housing-hunt": "./src/studio.ts:graph" }
+}

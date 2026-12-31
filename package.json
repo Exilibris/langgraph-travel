@@ -1,0 +1,29 @@
+{
+  "name": "langgraph-housing-hunt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small LangGraph.js agent workflow: parallel scouts, a human decision, feedback that changes the next search, and crash-safe resume.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "demo": "tsx src/cli.ts demo",
+    "hunt": "tsx src/cli.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@langchain/anthropic": "^1.6.12",
+    "@langchain/core": "^1.5.7",
+    "@langchain/langgraph": "^1.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@langchain/langgraph-cli": "^1.10.3",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
